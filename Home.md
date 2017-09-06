@@ -5,6 +5,8 @@ yakbuild by RobertCNelson
 This is a a tutorial on creating a BBB build on Ubuntu 17.04 for enabling RS485 Directional control drivers.  
 This is enabling \KERNEL\drivers\tty\serial\omap-serial.c  
 and using BB-UART4-RS485  
+Some discussion  
+[rs-485-for-beaglebone-a-quick-peek-at-the-omap-uart](https://blog.savoirfairelinux.com/en-ca/2013/rs-485-for-beaglebone-a-quick-peek-at-the-omap-uart/)  
 
 Per the tutorials   
 
@@ -46,4 +48,15 @@ This is modified to enable the RS485 driver as follows
 From main screen step to 
 
 Device_Drivers-> Character devices -> Serial drivers  
+
+< > 8250/16550 and compatible serial support  #CONFIG_SERIAL_8250  remove  
+[ ]   Support 8250_core.* kernel options (DEPRECATED)  
+<> Support for OMAP internal UART (8250 based driver)  
+[ ]   Support 8250_core.* kernel options (DEPRECATED)  
+< > Devicetree based probing for 8250 ports  
+(6)   Maximum number of 8250/16550 serial ports  
+(6)   Number of 8250/16550 serial ports to register at runtime  
+<*> OMAP serial port support  #CONFIG_OMAP_SERIAL which compiles omap_serial.c  
+[*]   Console on OMAP serial port  #need this   
+
 
