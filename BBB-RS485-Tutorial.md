@@ -146,12 +146,12 @@ Putting a salea logic anlayler on the pins P9.13 P9.11 & DE=P9.27 I can see it w
 
 I used a python script where the critical parts are   
 
-`        self.serial_connect()  `
-        `RS485_CONFIG = struct.pack('IIIIIIII', # 8 *_u32  `
-            `0x03, # config flags SER_RS485_ENABLED, set GPIO SER_RS485_RTS_ON_SEND=1, set SER_RS485_RTS_AFTER_SEND=0  `
-            `0,0, # send delay, rx delay  `
-            `0,#48 RS485_RTS_GPIO_PIN , #gpio_num,  `
-            `#self.config.getint("ModbusRTU", "gpio"),  `
-            `0,0,0,0)  `
-        `fcntl_ret=fcntl.ioctl(self.serial.fileno(), 0x542F, RS485_CONFIG)  `
+`        self.serial_connect()`  
+        `RS485_CONFIG = struct.pack('IIIIIIII', # 8 *_u32`  
+            `0x03, # config flags SER_RS485_ENABLED, set GPIO SER_RS485_RTS_ON_SEND=1, set SER_RS485_RTS_AFTER_SEND=0`  
+            `0,0, # send delay, rx delay`  
+            `0,#48 RS485_RTS_GPIO_PIN , #gpio_num,`  
+            `#self.config.getint("ModbusRTU", "gpio"),`  
+            `0,0,0,0)`  
+        `fcntl_ret=fcntl.ioctl(self.serial.fileno(), 0x542F, RS485_CONFIG)`  
 
