@@ -51,9 +51,10 @@ From main screen step to
 Device_Drivers-> Character devices -> Serial drivers  
 
 < > 8250/16550 and compatible serial support  #turnoff CONFIG_SERIAL_8250    
- ..
+ ..  
 <\*> OMAP serial port support  #CONFIG_OMAP_SERIAL which compiles omap_serial.c  
 [\*]   Console on OMAP serial port  #need this   
+(image here)  
 
 Save and Exit  
 Then builds the system - which took about 40minutes for me.
@@ -112,7 +113,7 @@ When the build has finished
 
 Hey presto ---- should now boot out of ram ---  
 When complete login  
-/$ uname -a   #for version
+`debian@beaglebone:/$ uname -a   #for version`  
 cat /sys/devices/platform/bone_capemgr/slots  
  0: PF----  -1  
  1: PF----  -1  
@@ -121,13 +122,22 @@ cat /sys/devices/platform/bone_capemgr/slots
 
 `debian@beaglebone:/$ sudo sh -c "echo 'BB-UART4-RS485' > /sys/devices/platform/bone_capemgr/slots"`
 
-`/$ cat /sys/devices/platform/bone_capemgr/slots  `
- `0: PF----  -1  `
- `1: PF----  -1  `
- `2: PF----  -1  `
- `3: PF----  -1  `
- `4: P-O-L-   0 Override Board Name,00A0,Override Manuf,BB-UART4-RS485  `
+`debian@beaglebone:/$ cat /sys/devices/platform/bone_capemgr/slots  `
+ `0: PF----  -1  `  
+ `1: PF----  -1  `  
+ `2: PF----  -1  `  
+ `3: PF----  -1  `  
+ `4: P-O-L-   0 Override Board Name,00A0,Override Manuf,BB-UART4-RS485  `  
 
-`debian@beaglebone:/$ ls /dev/ttyO*`
-`/dev/ttyO0  /dev/ttyO4`
-`debian@beaglebone:/$`
+`debian@beaglebone:/$ ls /dev/ttyO*`  
+`/dev/ttyO0  /dev/ttyO4`  
+`debian@beaglebone:/$`  
+
+The device /dev/ttyO4  can be used in code and the specified hard coded line in BB-YART-RS485-00A0.dtbo is driven.  
+
+Putting a salea logic anlayler on the pins P9.13 P9.11 & DE=P9.27 I can see it working.   
+(image here)  
+
+
+
+
