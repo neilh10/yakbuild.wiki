@@ -41,7 +41,7 @@ Step 3a: Enable toolchain:
 
 Step 3b: Enable choosen kernel_tag (uname -r)
 
-`kernel_tag="4.4.68-ti-r108"`
+`kernel_tag="4.4.54-ti-r93"`
 
 _Step 4: build_
 
@@ -49,7 +49,7 @@ _Step 4: build_
 
 Step 5
 On first pass it clones the source tree locally and then shows Kconfig screen.
-With " Linux/arm 4.4.68 Kernel Configuration"
+With " Linux/arm 4.4.54 Kernel Configuration"
 
 This is modified to enable the RS485 driver as follows
 From main screen step to 
