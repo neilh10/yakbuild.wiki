@@ -1,5 +1,5 @@
-asdas
-**BBB RS485 Example** 
+
+**How to do BBB RS485 Example** 
 
 This is a a tutorial on creating a BBB build on Ubuntu 17.04 for enabling RS485 Directional control drivers, including downloading compiler and code. The tutorial covers downloading the built image  via tftp to a BBB for testing. (This tutorial doesn't cover building an SDcard image)
  
