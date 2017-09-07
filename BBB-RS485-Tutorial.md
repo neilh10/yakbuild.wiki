@@ -1,14 +1,21 @@
 
-**How to do BBB RS485 Example** 
+**How to enable RS485 in BBB build 4.4.54**  
 
 This is a a tutorial on creating a BBB build on Ubuntu 17.04 for enabling RS485 Directional control drivers, including downloading compiler and code. The tutorial covers downloading the built image  via tftp to a BBB for testing. (This tutorial doesn't cover building an SDcard image)
  
 This is enabling \KERNEL\drivers\tty\serial\omap-serial.c  
-and using BB-UART4-RS485  
+and using  [BB-UART4-RS485](https://github.com/Sillern/BB-RS485/blob/master/BB-RS485-00A0.dts)   
 Some discussion  
+[rs485-on-a-beaglebonegreen-waveshare-cape](http://blog.bouni.de/2016/rs485-on-a-beaglebonegreen-waveshare-cape.html) note this uses a non-standard provisionable port for DirectionEnable on initialization, which requires a separate patch.  
 [rs-485-for-beaglebone-a-quick-peek-at-the-omap-uart](https://blog.savoirfairelinux.com/en-ca/2013/rs-485-for-beaglebone-a-quick-peek-at-the-omap-uart/)  
 
-Per the tutorials   
+The standard BBB Uarts are available on 
+ls /dev/ttyS*
+/dev/ttyS0  /dev/ttyS1  /dev/ttyS2  /dev/ttyS3  /dev/ttyS4  /dev/ttyS5  
+
+On switching to omap-serial, they now become available on /dev/ttyO*  
+
+Per the excellent RobertCNelson/yakbuild tutorial    
 
 _Step 1: Clone repo_  
 
@@ -136,4 +143,15 @@ The device /dev/ttyO4  can be used in code and the specified hard coded line in 
 
 Putting a salea logic anlayler on the pins P9.13 P9.11 & DE=P9.27 I can see it working.   
 (image here)  
+
+I used a python script where the critical parts are   
+
+`        self.serial_connect()  `
+        `RS485_CONFIG = struct.pack('IIIIIIII', # 8 *_u32  `
+            `0x03, # config flags SER_RS485_ENABLED, set GPIO SER_RS485_RTS_ON_SEND=1, set SER_RS485_RTS_AFTER_SEND=0  `
+            `0,0, # send delay, rx delay  `
+            `0,#48 RS485_RTS_GPIO_PIN , #gpio_num,  `
+            `#self.config.getint("ModbusRTU", "gpio"),  `
+            `0,0,0,0)  `
+        `fcntl_ret=fcntl.ioctl(self.serial.fileno(), 0x542F, RS485_CONFIG)  `
 
