@@ -104,8 +104,8 @@ Then provided linkages to expected (eg in the following ykXXX would be yk4454)
 
 Now remote login to BBB, check what ip its using on the local network
 `$ ifconfig`  
-and reboot - when it comes up with the Boot prompt hit space
-`Press SPACE to abort autoboot in 2 seconds`
+and reboot - when it comes up with the Boot prompt hit space  
+`Press SPACE to abort autoboot in 2 seconds`  
 
 then execute the following
 => setenv serverip 10.0.0.21  
