@@ -115,21 +115,21 @@ then execute the following
 
 When the build has finished  
 => tftpboot 0x80F80000 am335x-boneblack.dtb  
-=>tftpboot 0x80007FC0 zImage-BBB  
+=> tftpboot 0x80007FC0 zImage-BBB  
 => bootz 0x80007FC0 - 0x80F80000  
 
 Hey presto ---- should now boot out of ram ---  
-When complete login  
-`debian@beaglebone:/$ uname -a   #for version`  
+When complete login  `debian@beaglebone:/$` 
+`uname -a   #for version`  
 cat /sys/devices/platform/bone_capemgr/slots  
  0: PF----  -1  
  1: PF----  -1  
  2: PF----  -1  
  3: PF----  -1  
 
-`debian@beaglebone:/$ sudo sh -c "echo 'BB-UART4-RS485' > /sys/devices/platform/bone_capemgr/slots"`
+debian@beaglebone:/$ `sudo sh -c "echo 'BB-UART4-RS485' > /sys/devices/platform/bone_capemgr/slots"`
 
-`debian@beaglebone:/$ cat /sys/devices/platform/bone_capemgr/slots  `
+debian@beaglebone:/$ 'cat /sys/devices/platform/bone_capemgr/slots  `
  `0: PF----  -1  `  
  `1: PF----  -1  `  
  `2: PF----  -1  `  
