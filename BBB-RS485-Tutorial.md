@@ -107,13 +107,13 @@ Now remote login to BBB, check what ip its using on the local network
 and reboot - when it comes up with the Boot prompt hit space  
 `Press SPACE to abort autoboot in 2 seconds`  
 
-then execute the following
+then execute the following  
 => setenv serverip 10.0.0.21  
 => setenv ipaddr 10.0.0.136  
 
 => setenv bootargs console=ttyO0,115200n8 root=/dev/mmcblk1p1 ro rootfstype=ext4 rootwait
 
-When the build has finished
+When the build has finished  
 => tftpboot 0x80F80000 am335x-boneblack.dtb  
 =>tftpboot 0x80007FC0 zImage-BBB  
 => bootz 0x80007FC0 - 0x80F80000  
