@@ -131,12 +131,12 @@ debian@beaglebone:/$
 `sudo sh -c "echo 'BB-UART4-RS485' > /sys/devices/platform/bone_capemgr/slots"`
 
 debian@beaglebone:/$  
-'cat /sys/devices/platform/bone_capemgr/slots  `
- `0: PF----  -1  `  
- `1: PF----  -1  `  
- `2: PF----  -1  `  
- `3: PF----  -1  `  
- `4: P-O-L-   0 Override Board Name,00A0,Override Manuf,BB-UART4-RS485  `  
+'cat /sys/devices/platform/bone_capemgr/slots  `  
+ `0: PF----  -1`  
+ `1: PF----  -1`  
+ `2: PF----  -1`  
+ `3: PF----  -1`  
+ `4: P-O-L-   0 Override Board Name,00A0,Override Manuf,BB-UART4-RS485`  
 
 debian@beaglebone:/$ 'ls /dev/ttyO*`  
 `/dev/ttyO0  /dev/ttyO4`  
