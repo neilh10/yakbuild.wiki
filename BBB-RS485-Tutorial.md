@@ -99,8 +99,8 @@ And to apply the changes, execute:
 `sudo service xinetd restart`  
 
 Then provided linkages to expected (eg in the following ykXXX would be yk4454)  
-`$ ln -s /home/neilh77/git/bb/ykXXX/arch/arm/boot/uImage  /home/neilh77/export_tftpd/uImage-BBB  `
-`$ ln -s /home/neilh77/git/bb/ykXXXX/arch/arm/boot/dts/am335x-boneblack.dtb   /home/neilh77/export_tftpd/am335x-boneblack.dtb  `
+`$ ln -s /home/neilh77/git/bb/ykXXX/arch/arm/boot/uImage  /home/neilh77/export_tftpd/uImage-BBB`  
+`$ ln -s /home/neilh77/git/bb/ykXXXX/arch/arm/boot/dts/am335x-boneblack.dtb   /home/neilh77/export_tftpd/am335x-boneblack.dtb`  
 
 Now remote login to BBB, check what ip its using on the local network
 `$ ifconfig`  
@@ -131,7 +131,7 @@ debian@beaglebone:/$
 `sudo sh -c "echo 'BB-UART4-RS485' > /sys/devices/platform/bone_capemgr/slots"`
 
 debian@beaglebone:/$  
-'cat /sys/devices/platform/bone_capemgr/slots  `  
+`cat /sys/devices/platform/bone_capemgr/slots`  
  `0: PF----  -1`  
  `1: PF----  -1`  
  `2: PF----  -1`  
