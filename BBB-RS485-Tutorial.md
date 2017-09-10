@@ -6,6 +6,7 @@ This is a a tutorial on creating a BBB build on Ubuntu 17.04 for enabling RS485 
 This is enabling \KERNEL\drivers\tty\serial\omap-serial.c  
 and using  [BB-UART4-RS485](https://github.com/Sillern/BB-RS485/blob/master/BB-RS485-00A0.dts)   
 Some discussion  
+[Use omap-serial.c](https://groups.google.com/forum/#!msg/beagleboard/MIPuFXMPYqw/pZKfi8zQ5WYJ)  
 [rs485-on-a-beaglebonegreen-waveshare-cape](http://blog.bouni.de/2016/rs485-on-a-beaglebonegreen-waveshare-cape.html) note this uses a non-standard provisionable port for DirectionEnable on initialization, which requires a separate patch.  
 [rs-485-for-beaglebone-a-quick-peek-at-the-omap-uart](https://blog.savoirfairelinux.com/en-ca/2013/rs-485-for-beaglebone-a-quick-peek-at-the-omap-uart/)  
 
